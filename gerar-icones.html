@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerar ícones</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fdeff0;color:#4a2228;text-align:center;padding:20px}
+.box{display:inline-block;margin:12px;padding:14px;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+canvas{width:160px;height:160px;border-radius:24px;border:1px solid #eee;display:block;margin:0 auto 10px}
+button{background:#7a1022;color:#fff;border:0;border-radius:20px;padding:10px 16px;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<h2>Gerador de ícones do app</h2>
+<p id="st">Procurando o logo...</p>
+<div id="out"></div>
+<script>
+const nomes=['logo.png','Logo.png','LOGO.PNG','logo.PNG','logo.png.png','logo.jpg','logo.jpeg','Logo.jpg','LOGO.JPG','logo.jpg.jpg','logo.webp'];
+const st=document.getElementById('st'),out=document.getElementById('out');
+function carregar(i){
+  if(i>=nomes.length){st.textContent='Logo não encontrado. Verifique se ele está no repositório.';return}
+  const img=new Image();
+  img.onload=()=>gerar(img,nomes[i]);
+  img.onerror=()=>carregar(i+1);
+  img.src=nomes[i]+'?v='+Date.now();
+}
+function desenhar(img,size,area){
+  const c=document.createElement('canvas');c.width=c.height=size;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,'#fff5f6');g.addColorStop(1,'#fbe0e3');
+  x.fillStyle=g;x.fillRect(0,0,size,size);
+  const max=size*area,k=Math.min(max/img.width,max/img.height);
+  const w=img.width*k,h=img.height*k;
+  x.imageSmoothingQuality='high';
+  x.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+  return c;
+}
+function gerar(img,nome){
+  st.textContent='Logo encontrado ('+nome+'). Baixe os 3 ícones abaixo:';
+  [['icon-192.png',192,.9],['icon-512.png',512,.9],['icon-maskable-512.png',512,.62]].forEach(([n,s,a])=>{
+    const c=desenhar(img,s,a),d=document.createElement('div');d.className='box';d.appendChild(c);
+    const b=document.createElement('button');b.textContent='⬇️ Baixar '+n;
+    b.onclick=()=>c.toBlob(bl=>{const u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)},'image/png');
+    d.appendChild(b);out.appendChild(d);
+  });
+}
+carregar(0);
+</script>
+</body>
+</html>
