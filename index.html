@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G'B Beleza & Bem-Estar · Agenda</title>
+<meta name="theme-color" content="#fbe0e3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="G'B Agenda">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffafa;--pink:#fde4e6;--pink2:#f9cfd4;--wine:#7a1022;--wine2:#a0283c;--gold:#b8782f;--gold2:#e0b06a;--ink:#4a2228;--muted:#9a7479;--line:#f3d5d8;--ok:#2f8a58;--warn:#c98200;--bad:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:calc(104px + env(safe-area-inset-bottom));background-color:#fdeff0;background-image:radial-gradient(rgba(214,120,140,.2) 1.2px,transparent 1.7px),linear-gradient(170deg,#fff5f6,#fadadd);background-size:22px 22px,100% 100%;background-attachment:fixed}
+img{max-width:100%}
+.petal{position:fixed;top:-40px;font-size:18px;opacity:.28;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(380deg)}}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes conf{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(170deg,#fff5f6,#f9d3d6);transition:opacity .6s}
+#splash img{width:min(78vw,460px);border-radius:26px;box-shadow:0 14px 40px rgba(122,16,34,.25);animation:breathe 1.6s ease-in-out infinite}
+#splash .dots i{display:inline-block;width:10px;height:10px;margin:0 5px;border-radius:50%;background:var(--gold2);animation:blink 1s infinite}
+#splash .dots i:nth-child(2){animation-delay:.2s}#splash .dots i:nth-child(3){animation-delay:.4s}
+#splash.hide{opacity:0;pointer-events:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:8px 60px;padding-top:calc(8px + env(safe-area-inset-top));background:linear-gradient(90deg,#fff6f7,#fbe0e3);border-bottom:2px solid var(--gold2);border-radius:0 0 26px 26px;box-shadow:0 6px 20px rgba(160,40,60,.12);min-height:78px}
+header img{height:62px;border-radius:14px;box-shadow:0 3px 10px rgba(184,120,47,.3)}
+.brand{font-family:'Cormorant Garamond',Georgia,serif;line-height:1;text-align:center}
+.brand b{display:block;font-size:30px;color:var(--gold)}
+.brand span{font-size:17px;color:var(--wine);font-weight:700}
+.hbtn{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin-top:calc(env(safe-area-inset-top)/2);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pink2);background:#fff;font-size:20px;cursor:pointer}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px}
+h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:var(--wine);margin:.1em 0 .5em;line-height:1.15}
+h2{font-size:30px}h3{font-size:23px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(160,40,60,.08);animation:pop .25s ease;min-width:0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff,#fde4e6);border:1.5px solid var(--line);border-radius:24px;padding:16px 70px 16px 18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(160,40,60,.08)}
+.hero::after{content:'🌸';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:42px;opacity:.55}
+.hello{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:700;color:var(--wine);line-height:1.1}
+.hero p{margin:4px 0 0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;border:0;border-radius:30px;padding:12px 18px;font:600 14px 'Montserrat',sans-serif;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 12px rgba(122,16,34,.2);transition:transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.95)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.btn.ghost{background:#fff;color:var(--wine);border:1.5px solid var(--pink2);box-shadow:none}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f2c4c0;box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:13px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:14px;font:16px 'Montserrat',sans-serif;background:#fff;color:var(--ink);min-height:46px}
+textarea{resize:vertical;min-height:70px}
+input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+input[type=checkbox]{width:18px!important;height:18px;min-height:0;padding:0;accent-color:var(--wine);flex:none}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
+label,.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px}
+label>input,label>select,label>textarea{margin-top:5px}
+.opt{font-weight:400;font-style:italic}
+.chk{display:flex!important;gap:8px;align-items:center;color:var(--ink)!important;font-weight:500!important;font-size:14px!important;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:380px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.seg{display:flex;background:var(--pink);border-radius:30px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:26px;font:600 14px 'Montserrat',sans-serif;color:var(--wine);cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 2px 8px rgba(160,40,60,.15)}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calnav button{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--pink2);background:#fff;font-size:24px;line-height:1;color:var(--wine);cursor:pointer}
+.ctitle{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--wine);text-align:center}
+.calbar{display:flex;gap:8px;align-items:center}
+.calbar input{flex:1;min-width:0}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mh{text-align:center;font-size:12px;font-weight:700;color:var(--gold);padding:4px 0}
+.mc{min-height:94px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:5px;cursor:pointer;overflow:hidden;position:relative;transition:transform .15s,box-shadow .15s}
+.mc:hover{box-shadow:0 4px 14px rgba(160,40,60,.12)}
+.mc:active{transform:scale(.95)}
+.mc.out{opacity:.45}
+.mc.today{border:2px solid var(--gold);background:#fffaf0}
+.dn{font-size:13px;font-weight:700}
+.mc.today .dn{background:var(--wine);color:#fff;border-radius:50%;padding:1px 6px}
+.cake{position:absolute;top:3px;right:5px;font-size:13px}
+.chip{font-size:11px;padding:2px 5px;border-radius:7px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fdebd0}
+.chip.pago{background:#dff3e7}
+.chip.cancelado,.chip.faltou{text-decoration:line-through;opacity:.55}
+.more{font-size:11px;color:var(--muted);margin-top:2px}
+.cnt{display:none}
+@media(max-width:640px){.month{gap:3px}.mc{min-height:54px;border-radius:11px;padding:3px}.chip,.more{display:none}.cake{font-size:10px;top:2px;right:2px}.cnt{display:inline-block;position:absolute;bottom:3px;right:3px;background:var(--wine);color:#fff;border-radius:10px;font-size:11px;padding:0 6px}.cnt:empty{display:none}}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.wd{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px;min-width:0}
+.wd.today{border:2px solid var(--gold)}
+.wdh{font-weight:700;color:var(--wine);font-size:13px;cursor:pointer;margin-bottom:6px}
+.appt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--warn);border-radius:16px;padding:10px;margin-bottom:8px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.appt:hover{box-shadow:0 4px 14px rgba(160,40,60,.1)}
+.appt:active{transform:scale(.98)}
+.appt.p-pago{border-left-color:var(--ok)}
+.appt.st-cancelado,.appt.st-faltou{opacity:.6}
+.at{font-weight:700;color:var(--wine);min-width:46px}
+.ab{flex:1;min-width:0}
+.ab b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ab small{display:block;color:var(--muted)}
+.compact .appt{padding:7px 8px;font-size:13px;gap:6px}
+.compact .at{min-width:40px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:11px;padding:2px 9px;border-radius:20px;background:#f6e6e8;color:var(--ink);white-space:nowrap}
+.tag.pago{background:#dff3e7;color:var(--ok)}
+.tag.pendente{background:#fff0d6;color:#9a6200}
+.tag.s-cancelado,.tag.s-faltou,.tag.bad{background:#fde0de;color:var(--bad)}
+.tag.s-concluido{background:#e4ecfb;color:#2a4f9b}
+.aa{display:flex;flex-direction:column;gap:4px}
+.aa button{border:1.5px solid var(--line);background:#fff;border-radius:12px;width:38px;height:34px;cursor:pointer;font-size:15px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;display:flex;background:rgba(255,255,255,.97);border:1.5px solid var(--pink2);border-radius:30px;padding:6px;box-shadow:0 8px 26px rgba(160,40,60,.2);z-index:30}
+nav button{flex:1;border:0;background:none;border-radius:22px;padding:6px 2px;font:600 11px 'Montserrat',sans-serif;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button i{font-style:normal;font-size:20px;transition:transform .2s}
+nav button.on{background:var(--pink);color:var(--wine)}
+nav button.on i{transform:scale(1.15)}
+.navlogo,.navnew{display:none}
+.fab{position:fixed;right:18px;bottom:calc(98px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,var(--gold2),var(--wine));color:#fff;font-size:32px;line-height:1;box-shadow:0 8px 20px rgba(122,16,34,.35);cursor:pointer;z-index:25}
+.ov{position:fixed;inset:0;background:rgba(74,34,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.ov.show{display:flex}
+.modal{background:var(--card);width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px;padding-bottom:calc(22px + env(safe-area-inset-bottom));animation:pop .25s ease;border-top:3px solid var(--gold2)}
+.modal h3::before{content:'✿ ';color:var(--gold2)}
+@media(min-width:700px){.ov{align-items:center}.modal{border-radius:28px;border:3px solid var(--gold2)}}
+#viewer{z-index:60}
+#viewer img,#artImg{max-width:100%;max-height:62vh;border-radius:14px;display:block;margin:0 auto;box-shadow:0 6px 20px rgba(122,16,34,.2)}
+.mact{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(172px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--wine);color:#fff;padding:11px 20px;border-radius:30px;font-size:14px;z-index:70;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-bottom:6px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;min-width:0}
+.stat b{display:block;font-size:20px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{color:var(--muted);font-size:12px}
+.rk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rk:last-child{border-bottom:0}
+.pos{font-size:22px;min-width:38px;text-align:center;font-weight:700;color:var(--gold)}
+.bar{height:9px;background:#f6dfe2;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--wine))}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--wine);white-space:nowrap}
+.banner{background:#fff6e4;border:1.5px dashed var(--gold2);border-radius:18px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:14px}
+.empty::before{content:'🌸';display:block;font-size:30px;margin-bottom:4px}
+.winner{margin-top:12px;padding:18px;border-radius:20px;text-align:center;font-size:19px;background:linear-gradient(135deg,#fff3dc,#fbe1e3);border:2px solid var(--gold2);color:var(--wine);animation:pop .4s ease}
+.bday{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bday:last-child{border-bottom:0}
+.bday .em{font-size:24px}
+.artcard{border:2px solid var(--gold2)!important;background:linear-gradient(135deg,#fffaf0,#fff0f2)!important}
+.pick{cursor:pointer;transition:transform .15s}.pick:hover{transform:translateY(-2px)}
+#clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+#clist .card{margin:0}
+.ponly{display:none}
+@media(min-width:900px){
+ body{padding:0 0 30px 262px}
+ header{display:none}
+ nav{top:16px;bottom:16px;left:16px;right:auto;width:228px;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px 12px;border-radius:28px;overflow:auto}
+ .navlogo{display:block;width:100%;border-radius:18px;margin:0 0 14px;box-shadow:0 4px 14px rgba(184,120,47,.3)}
+ nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 16px;font-size:15px}
+ nav button:hover{background:#fff3f4}
+ nav button.on:hover{background:var(--pink)}
+ .navnew{display:block;margin-top:auto;width:100%}
+ .fab{display:none!important}
+ main{padding:24px 28px;max-width:1240px}
+ .mc{min-height:116px}
+ .hello{font-size:32px}
+ .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}
+ .cols>.card{margin-bottom:0}
+ .toast{bottom:30px;left:calc(50% + 131px)}
+}
+@media(min-width:1280px){.week{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media print{header,nav,.fab,.noprint,.banner,.petal,.hero,#splash{display:none!important}body{background:#fff;padding:0!important}main{padding:0}.card{box-shadow:none;break-inside:avoid;border-color:#ddd}.cols{display:block!important}.ponly{display:block}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.png" alt="G'B Beleza & Bem-Estar" onerror="this.style.display='none'"><div class="dots"><i></i><i></i><i></i></div></div>
+<div id="petals"></div>
+
+<header>
+  <img src="logo.png" alt="G'B Beleza & Bem-Estar" onload="document.getElementById('hbrand').style.display='none'" onerror="this.style.display='none'">
+  <div class="brand" id="hbrand"><b>G'B</b><span>Beleza &amp; Bem-Estar</span></div>
+  <button class="hbtn" title="Aniversariantes" onclick="showBdays()">🎂</button>
+</header>
+
+<main id="main"></main>
+
+<button class="fab" id="fab" title="Novo agendamento" onclick="newAppt()">+</button>
+
+<nav>
+  <img class="navlogo" src="logo.png" alt="G'B Beleza & Bem-Estar" onerror="this.remove()">
+  <button data-t="agenda" onclick="go('agenda')"><i>📅</i>Agenda</button>
+  <button data-t="clientes" onclick="go('clientes')"><i>👩</i>Clientes</button>
+  <button data-t="ranking" onclick="go('ranking')"><i>🏆</i>Rankings</button>
+  <button data-t="relatorios" onclick="go('relatorios')"><i>📊</i>Relatórios</button>
+  <button data-t="mais" onclick="go('mais')"><i>⚙️</i>Mais</button>
+  <button class="btn navnew" onclick="go('agenda');newAppt()">+ Novo agendamento</button>
+</nav>
+
+<div class="ov" id="ov"><div class="modal" id="mbody"></div></div>
+<div class="ov" id="viewer"><div class="modal" id="vbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= UTILITÁRIOS ================= */
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>ymd(new Date());
+const fmtBR=s=>s?s.split('-').reverse().join('/'):'';
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=v=>(Number(v)||0).toFixed(2).replace('.',',');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toMin=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+const stamp=o=>o.updated||o.created||0;
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIAS_L=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const STATUS={agendado:'Agendado',concluido:'Concluído',cancelado:'Cancelado',faltou:'Faltou'};
+const DEFAULT_PROCS=[['Corte',60],['Escova',45],['Coloração',120],['Mechas / Luzes',180],['Hidratação',60],['Progressiva',180],['Manicure',45],['Pedicure',60],['Design de sobrancelha',30],['Maquiagem',60],['Limpeza de pele',60]];
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2300)}
+function confetti(){const em=['💖','✨','🌸','🎉','💗','⭐'];for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:80;pointer-events:none;animation:conf ${1.6+Math.random()*1.4}s linear ${Math.random()*.5}s forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+function download(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function csv(name,head,rows){const q=v=>{v=v==null?'':String(v);return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};download(name,'\uFEFF'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+function bufToB64(buf){let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+function b64ToBuf(b64){const s=atob(b64);const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b.buffer}
+window.addEventListener('unhandledrejection',e=>alert('Ocorreu um erro: '+(e.reason&&e.reason.message||e.reason)));
+
+(()=>{const p=$('#petals');const em=['🌸','🌷','✿','💮'];for(let i=0;i<8;i++){const s=document.createElement('span');s.className='petal';s.textContent=em[i%em.length];s.style.left=(5+i*12)+'vw';s.style.animationDuration=(14+i*3)+'s';s.style.animationDelay=(-i*4)+'s';p.appendChild(s)}})();
+
+/* ================= BANCO DE DADOS (IndexedDB) ================= */
+const DB={db:null,
+ open(){return new Promise((res,rej)=>{const r=indexedDB.open('gb_salao_db',1);r.onupgradeneeded=()=>{const d=r.result;for(const s of['clients','appts','procs','files'])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})};r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+ req(s,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(s,mode);const q=fn(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ all(s){return this.req(s,'readonly',st=>st.getAll())},
+ get(s,id){return this.req(s,'readonly',st=>st.get(id))},
+ put(s,o){return this.req(s,'readwrite',st=>st.put(o))},
+ del(s,id){return this.req(s,'readwrite',st=>st.delete(id))},
+ clear(s){return this.req(s,'readwrite',st=>st.clear())}};
+const S={clients:[],appts:[],procs:[]};
+const getTomb=()=>{try{return JSON.parse(localStorage.getItem('gb_tomb')||'{}')}catch(e){return{}}};
+const setTomb=t=>localStorage.setItem('gb_tomb',JSON.stringify(t));
+async function upsert(store,o){await DB.put(store,o);const arr=S[store];const i=arr.findIndex(x=>x.id===o.id);if(i>=0)arr[i]=o;else arr.push(o)}
+async function remove(store,id){await DB.del(store,id);S[store]=S[store].filter(x=>x.id!==id);const t=getTomb();t[id]=Date.now();setTomb(t)}
+
+/* ================= ESTADO ================= */
+const t0=new Date();
+const UI={tab:'agenda',mode:localStorage.getItem('gb_mode')||'mes',cur:new Date(),rk:'tudo',cs:'',
+ rf:ymd(new Date(t0.getFullYear(),t0.getMonth(),1)),rt:ymd(new Date(t0.getFullYear(),t0.getMonth()+1,0))};
+const client=id=>S.clients.find(c=>c.id===id);
+const cname=a=>(client(a.clientId)||{}).name||a.clientName||'—';
+const first=n=>String(n||'').trim().split(' ')[0];
+const shortName=n=>{const p=String(n||'').trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0].toUpperCase()+'.':p[0]};
+const realizado=a=>a.status==='concluido'||(a.status==='agendado'&&a.date<today());
+const ativo=a=>!['cancelado','faltou'].includes(a.status);
+const apptsOn=ds=>S.appts.filter(a=>a.date===ds).sort((a,b)=>a.time.localeCompare(b.time));
+
+function go(t){UI.tab=t;render();window.scrollTo(0,0)}
+function render(){
+ document.querySelectorAll('nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===UI.tab));
+ $('#fab').style.display=UI.tab==='agenda'?'':'none';
+ ({agenda:renderAgenda,clientes:renderClients,ranking:renderRank,relatorios:renderRep,mais:renderMore})[UI.tab]();
+}
+
+/* ================= MODAIS ================= */
+function openModal(html){$('#mbody').innerHTML=html;$('#ov').classList.add('show');$('#mbody').scrollTop=0;return $('#mbody')}
+function closeModal(){$('#ov').classList.remove('show')}
+function closeViewer(){$('#viewer').classList.remove('show');$('#vbody').innerHTML=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+$('#viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeViewer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeModal()}});
+
+/* ================= ANIVERSÁRIOS ================= */
+function bdayList(days){
+ const t=parse(today()),out=[];
+ for(const c of S.clients){if(!c.birth)continue;const[by,m,d]=c.birth.split('-').map(Number);
+  let nx=new Date(t.getFullYear(),m-1,d);if(nx<t)nx=new Date(t.getFullYear()+1,m-1,d);
+  const diff=Math.round((nx-t)/864e5);if(diff<=days)out.push({c,diff,nx,age:by>1900?nx.getFullYear()-by:null})}
+ return out.sort((a,b)=>a.diff-b.diff);
+}
+const bdayMap=()=>{const m={};for(const c of S.clients)if(c.birth)(m[c.birth.slice(5)]=m[c.birth.slice(5)]||[]).push(c);return m};
+function bdayRow(b){
+ const when=b.diff===0?'<b style="color:var(--wine)">Hoje! 🎉</b>':b.diff===1?'Amanhã':`${DIAS[b.nx.getDay()]}, ${pad(b.nx.getDate())}/${pad(b.nx.getMonth()+1)}`;
+ return `<div class="bday"><span class="em">${b.diff===0?'🎂':'🎈'}</span><div style="flex:1;min-width:0"><b>${esc(b.c.name)}</b><div class="muted">${when}${b.age?` · faz ${b.age} anos`:''}</div></div>${b.c.phone?`<button class="btn sm ${b.diff===0?'':'ghost'}" onclick="waBday('${b.c.id}')">💬 Parabéns</button>`:''}</div>`;
+}
+function showBdays(auto){
+ const list=bdayList(7);
+ if(!list.length){if(!auto)toast('Nenhuma aniversariante nos próximos 7 dias');return}
+ const hoje=list.filter(b=>b.diff===0),sem=list.filter(b=>b.diff>0);
+ openModal(`<h3>Aniversariantes 🎂</h3>
+  ${hoje.length?`<p class="muted" style="margin:0">Hoje</p>${hoje.map(bdayRow).join('')}`:''}
+  ${sem.length?`<p class="muted" style="margin:12px 0 0">Próximos 7 dias</p>${sem.map(bdayRow).join('')}`:''}
+  <div class="mact"><span style="flex:1"></span><button class="btn" onclick="closeModal()">Obrigada! 💖</button></div>`);
+ if(hoje.length)confetti();
+}
+
+/* ================= AGENDA ================= */
+function setMode(m){UI.mode=m;localStorage.setItem('gb_mode',m);render()}
+function move(n){const c=new Date(UI.cur);if(UI.mode==='mes'){c.setDate(1);c.setMonth(c.getMonth()+n)}else c.setDate(c.getDate()+(UI.mode==='semana'?7*n:n));UI.cur=c;render()}
+function goToday(){UI.cur=new Date();render()}
+function jump(v){if(v){UI.cur=parse(v);render()}}
+function openDay(ds){UI.cur=parse(ds);UI.mode='dia';localStorage.setItem('gb_mode','dia');render()}
+const weekStart=d=>addDays(d,-d.getDay());
+
+function backupBanner(){
+ if(!S.appts.length&&!S.clients.length)return'';
+ const lb=+localStorage.getItem('gb_lastBackup')||0;
+ if(Date.now()-lb<7*864e5)return'';
+ return `<div class="banner noprint">💾 <span style="flex:1;min-width:180px">${lb?'Seu último backup tem mais de 7 dias.':'Você ainda não fez nenhum backup.'} Guarde uma cópia de segurança.</span><button class="btn gold sm" onclick="exportBackup()">Fazer backup agora</button></div>`;
+}
+function greeting(){
+ const h=new Date().getHours(),n=localStorage.getItem('gb_nome')||'linda';
+ const g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',ic=h<12?'☀️':h<18?'✨':'🌙';
+ const qt=apptsOn(today()).filter(ativo).length,bd=bdayList(7).length;
+ return `<div class="hero"><div class="hello">${g}, ${esc(n)}! ${ic}</div><p class="muted">${qt?`Você tem ${qt} cliente${qt>1?'s':''} hoje 💅`:'Nenhuma cliente marcada para hoje.'}${bd?` · <a href="#" onclick="showBdays();return false" style="color:var(--wine);font-weight:600">🎂 ${bd} aniversariante${bd>1?'s':''} na semana</a>`:''}</p></div>`;
+}
+
+function renderAgenda(){
+ const c=UI.cur;let title;
+ if(UI.mode==='mes')title=MESES[c.getMonth()]+' '+c.getFullYear();
+ else if(UI.mode==='semana'){const s=weekStart(c),e=addDays(s,6);title=`${pad(s.getDate())}/${pad(s.getMonth()+1)} – ${pad(e.getDate())}/${pad(e.getMonth()+1)}/${e.getFullYear()}`}
+ else title=`${DIAS_L[c.getDay()]}, ${c.getDate()} de ${MESES[c.getMonth()].toLowerCase()} de ${c.getFullYear()}`;
+ main.innerHTML=`${greeting()}${backupBanner()}
+ <div class="card">
+  <div class="seg">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([m,l])=>`<button class="${UI.mode===m?'on':''}" onclick="setMode('${m}')">${l}</button>`).join('')}</div>
+  <div class="calnav"><button onclick="move(-1)" aria-label="Anterior">‹</button><div class="ctitle">${title}</div><button onclick="move(1)" aria-label="Próximo">›</button></div>
+  <div class="calbar"><button class="btn ghost sm" onclick="goToday()">Hoje</button><input type="date" value="${ymd(c)}" onchange="jump(this.value)" aria-label="Ir para data"></div>
+ </div>
+ <div id="calbody">${UI.mode==='mes'?monthHTML():UI.mode==='semana'?weekHTML():dayHTML(ymd(c))}</div>`;
+}
+
+function summary(list){
+ const at=list.filter(ativo);
+ const pago=at.filter(a=>a.pay==='pago').reduce((s,a)=>s+(+a.price||0),0);
+ const pend=at.filter(a=>a.pay!=='pago').reduce((s,a)=>s+(+a.price||0),0);
+ return `<div class="stats"><div class="stat"><b>${at.length}</b><small>💅 Agendamentos</small></div><div class="stat"><b style="color:var(--ok)">${money(pago)}</b><small>💰 Recebido</small></div><div class="stat"><b style="color:var(--warn)">${money(pend)}</b><small>⏳ A receber</small></div><div class="stat"><b style="color:var(--bad)">${list.length-at.length}</b><small>✖ Cancel./faltas</small></div></div>`;
+}
+
+function monthHTML(){
+ const c=UI.cur,y=c.getFullYear(),m=c.getMonth(),f=new Date(y,m,1),start=addDays(f,-f.getDay()),td=today(),bm=bdayMap();
+ let h='<div class="card"><div class="month">'+DIAS.map(d=>`<div class="mh">${d}</div>`).join('');
+ for(let i=0;i<42;i++){const d=addDays(start,i),ds=ymd(d),list=apptsOn(ds),bd=bm[ds.slice(5)];
+  h+=`<div class="mc ${d.getMonth()!==m?'out':''} ${ds===td?'today':''}" onclick="openDay('${ds}')"><span class="dn">${d.getDate()}</span>${bd?`<span class="cake" title="${esc(bd.map(c=>c.name).join(', '))}">🎂</span>`:''}${list.slice(0,3).map(a=>`<div class="chip ${a.status} ${a.pay}">${a.time} ${esc(first(cname(a)))}</div>`).join('')}${list.length>3?`<div class="more">+${list.length-3} mais</div>`:''}<span class="cnt">${list.filter(ativo).length||''}</span></div>`}
+ const pre=`${y}-${pad(m+1)}`;
+ return h+`</div><p class="muted" style="margin:12px 0 0">Toque em um dia para ver os detalhes. No celular, deslize para os lados para trocar o mês. 🎂 = aniversário</p></div><div class="card"><h3>Resumo de ${MESES[m]}</h3>${summary(S.appts.filter(a=>a.date.startsWith(pre)))}</div>`;
+}
+
+function apptCard(a,compact){
+ return `<div class="appt p-${a.pay} st-${a.status}" onclick="editAppt('${a.id}')">
+  <div class="at">${a.time}</div>
+  <div class="ab"><b>${esc(cname(a))}</b><small>${esc(a.procedure)}${a.price?' · '+money(a.price):''}</small>
+   <div class="tags"><span class="tag ${a.pay}">${a.pay==='pago'?'✓ Pago':'⏳ Pendente'}</span>${a.status!=='agendado'?`<span class="tag s-${a.status}">${STATUS[a.status]}</span>`:''}${a.fileId?'<span class="tag">📎 Comprovante</span>':''}</div></div>
+  ${compact?'':`<div class="aa noprint"><button title="Marcar pago/pendente" onclick="event.stopPropagation();togglePay('${a.id}')">💲</button><button title="Lembrete WhatsApp" onclick="event.stopPropagation();remind('${a.id}')">💬</button><button title="Concluir" onclick="event.stopPropagation();setStatus('${a.id}','concluido')">✅</button></div>`}
+ </div>`;
+}
+
+function weekHTML(){
+ const s=weekStart(UI.cur),td=today(),bm=bdayMap();let h='<div class="week compact">',all=[];
+ for(let i=0;i<7;i++){const d=addDays(s,i),ds=ymd(d),list=apptsOn(ds),bd=bm[ds.slice(5)];all=all.concat(list);
+  h+=`<div class="wd ${ds===td?'today':''}"><div class="wdh" onclick="openDay('${ds}')">${DIAS[i]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} ›</div>${bd?`<div class="muted" style="margin-bottom:4px">🎂 ${esc(bd.map(c=>first(c.name)).join(', '))}</div>`:''}${list.length?list.map(a=>apptCard(a,true)).join(''):'<div class="muted">Livre 🌸</div>'}</div>`}
+ return h+`</div><div class="card" style="margin-top:14px"><h3>Resumo da semana</h3>${summary(all)}</div>`;
+}
+
+function dayHTML(ds){
+ const list=apptsOn(ds),bd=bdayMap()[ds.slice(5)];
+ return `<div class="card">${bd?`<div class="banner">🎂 Aniversário de <b>${esc(bd.map(c=>c.name).join(', '))}</b></div>`:''}${summary(list)}<div class="row noprint" style="margin:10px 0 14px"><button class="btn" onclick="newAppt('${ds}')">+ Agendar neste dia</button></div>
+ ${list.length?list.map(a=>apptCard(a)).join(''):'<div class="empty">Nenhum agendamento neste dia.</div>'}</div>`;
+}
+
+let tx=null,ty=null;
+main.addEventListener('touchstart',e=>{if(UI.tab==='agenda'&&e.target.closest('#calbody')){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=null},{passive:true});
+main.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);tx=null});
+
+/* ================= AGENDAMENTOS ================= */
+function newAppt(ds,clientName){apptForm({date:ds||(UI.mode==='dia'?ymd(UI.cur):today()),time:'',dur:60,pay:'pendente',status:'agendado',_pre:clientName||''})}
+function editAppt(id){const a=S.appts.find(x=>x.id===id);if(a)apptForm({...a})}
+
+async function compressImage(file){
+ if(!file.type.startsWith('image/')||file.size<400000)return file;
+ try{const img=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(b=>r(b||file),'image/jpeg',.82))}catch(e){return file}
+}
+
+function apptForm(a){
+ let removeFile=false;
+ const m=openModal(`<h3>${a.id?'Editar':'Novo'} agendamento</h3>
+ <form autocomplete="off">
+  <div class="grid2"><label>Data<input type="date" name="date" required value="${a.date}"></label><label>Horário<input type="time" name="time" required value="${a.time||''}"></label></div>
+  <label>Cliente<input name="client" list="dlc" required placeholder="Digite o nome da cliente" value="${esc(a.id?cname(a):a._pre)}"></label>
+  <datalist id="dlc">${S.clients.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
+  <label>Telefone <span class="opt">(só se for cliente nova)</span><input name="phone" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></label>
+  <div class="grid2"><label>Procedimento<input name="procedure" list="dlp" required value="${esc(a.procedure||'')}"></label><label>Valor (R$)<input name="price" type="number" step="0.01" min="0" inputmode="decimal" value="${a.price||''}"></label></div>
+  <datalist id="dlp">${S.procs.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
+  <div class="grid2"><label>Duração (min)<input name="dur" type="number" min="5" step="5" value="${a.dur||60}"></label><label>Situação<select name="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
+  <div class="grid2"><label>Pagamento<select name="pay"><option value="pendente">⏳ Pendente</option><option value="pago">✓ Pago</option></select></label><label>Forma de pagamento<select name="method"><option value="">—</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Transferência</option></select></label></div>
+  <div class="lbl">📎 Comprovante de pagamento <span class="opt">(foto ou PDF)</span><div id="fileBox"></div><input type="file" name="file" accept="image/*,application/pdf" style="margin-top:5px"></div>
+  <label>Observações<textarea name="notes" rows="2">${esc(a.notes||'')}</textarea></label>
+  <div class="mact">${a.id?`<button type="button" class="btn danger" id="delA">Excluir</button>`:''}<span style="flex:1"></span><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn">Salvar 💖</button></div>
+ </form>`);
+ const f=m.querySelector('form');
+ f.status.value=a.status||'agendado';f.pay.value=a.pay||'pendente';f.method.value=a.method||'';
+ const fb=m.querySelector('#fileBox');
+ const drawFile=()=>{
+  fb.innerHTML=a.fileId&&!removeFile?`<div class="row" style="margin:6px 0">📎 <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)">${esc(a.fileName||'comprovante')}</span><button type="button" class="btn ghost sm" id="vf">Ver</button><button type="button" class="btn danger sm" id="rf">Remover</button></div>`:'';
+  if(a.fileId&&!removeFile){fb.querySelector('#vf').onclick=()=>viewFile(a.fileId);fb.querySelector('#rf').onclick=()=>{if(confirm('Remover o comprovante?')){removeFile=true;drawFile()}}}
+ };drawFile();
+ if(a.id)m.querySelector('#delA').onclick=()=>delAppt(a.id);
+ f.procedure.addEventListener('change',()=>{const p=S.procs.find(p=>p.name.toLowerCase()===f.procedure.value.trim().toLowerCase());if(p){if(!f.price.value&&p.price)f.price.value=p.price;if(p.dur)f.dur.value=p.dur}});
+ f.file.addEventListener('change',()=>{if(f.file.files[0]){f.pay.value='pago';toast('Comprovante anexado — marcado como Pago ✓')}});
+ f.onsubmit=async e=>{
+  e.preventDefault();
+  const name=f.client.value.trim().replace(/\s+/g,' ');
+  let cl=S.clients.find(c=>c.name.trim().toLowerCase()===name.toLowerCase());
+  if(!cl){
+   if(!confirm(`"${name}" ainda não está cadastrada. Cadastrar como nova cliente?`))return;
+   cl={id:uid(),name,phone:f.phone.value.trim(),email:'',doc:'',birth:'',notes:'',created:Date.now(),updated:Date.now()};await upsert('clients',cl);
+  }else if(f.phone.value.trim()&&!cl.phone){cl={...cl,phone:f.phone.value.trim(),updated:Date.now()};await upsert('clients',cl)}
+  const o={...a,id:a.id||uid(),date:f.date.value,time:f.time.value,dur:+f.dur.value||60,clientId:cl.id,clientName:cl.name,procedure:f.procedure.value.trim(),price:parseFloat(f.price.value)||0,status:f.status.value,pay:f.pay.value,method:f.method.value,notes:f.notes.value.trim(),created:a.created||Date.now(),updated:Date.now()};
+  delete o._pre;
+  if(ativo(o)){const s=toMin(o.time),e2=s+o.dur;
+   const clash=S.appts.find(x=>x.id!==o.id&&x.date===o.date&&ativo(x)&&toMin(x.time)<e2&&s<toMin(x.time)+(x.dur||60));
+   if(clash&&!confirm(`⚠️ Este horário conflita com ${cname(clash)} às ${clash.time} (${clash.procedure}).\nSalvar mesmo assim?`))return}
+  if(removeFile&&o.fileId){await DB.del('files',o.fileId);o.fileId=o.fileName=o.fileType=null}
+  const file=f.file.files[0];
+  if(file){const blob=await compressImage(file);const buf=await blob.arrayBuffer();
+   if(o.fileId)await DB.del('files',o.fileId);
+   const fid=uid();await DB.put('files',{id:fid,name:file.name,type:blob.type||file.type,buf});o.fileId=fid;o.fileName=file.name;o.fileType=blob.type||file.type}
+  await upsert('appts',o);closeModal();toast('Agendamento salvo ✓');render();
+ };
+}
+
+async function delAppt(id){if(!confirm('Excluir este agendamento definitivamente?\n\nDica: se a cliente cancelou, prefira mudar a situação para "Cancelado" — assim ela aparece no ranking de cancelamentos.'))return;
+ const a=S.appts.find(x=>x.id===id);if(a&&a.fileId)await DB.del('files',a.fileId);await remove('appts',id);closeModal();toast('Agendamento excluído');render()}
+async function togglePay(id){const a=S.appts.find(x=>x.id===id);await upsert('appts',{...a,pay:a.pay==='pago'?'pendente':'pago',updated:Date.now()});toast(a.pay==='pago'?'Marcado como pendente':'Marcado como pago ✓');render()}
+async function setStatus(id,st){const a=S.appts.find(x=>x.id===id);await upsert('appts',{...a,status:st,updated:Date.now()});toast('Situação: '+STATUS[st]);render()}
+
+async function viewFile(fid){
+ const r=await DB.get('files',fid);if(!r)return alert('Arquivo não encontrado neste aparelho.');
+ const url=URL.createObjectURL(new Blob([r.buf],{type:r.type}));
+ $('#vbody').innerHTML=`<h3>Comprovante</h3>${r.type.startsWith('image/')?`<img src="${url}" alt="Comprovante">`:`<p>📄 ${esc(r.name)}</p>`}
+ <div class="mact"><a class="btn ghost" href="${url}" download="${esc(r.name)}">⬇️ Baixar</a><a class="btn ghost" href="${url}" target="_blank">↗️ Abrir</a><span style="flex:1"></span><button class="btn" onclick="closeViewer()">Fechar</button></div>`;
+ $('#viewer').classList.add('show');
+}
+
+/* ================= WHATSAPP ================= */
+const DEF_MSG='Olá, {nome}! 💖 Passando para confirmar seu horário de {procedimento} na {dia}, {data}, às {hora}, no G\'B Beleza & Bem-Estar. Podemos confirmar? ✨';
+const getMsg=()=>localStorage.getItem('gb_msg')||DEF_MSG;
+function waLink(phone,text){let d=(phone||'').replace(/\D/g,'');if(!d)return null;if(d.length<=11)d='55'+d;return`https://wa.me/${d}?text=${encodeURIComponent(text)}`}
+function remind(id){const a=S.appts.find(x=>x.id===id),c=client(a.clientId);
+ const txt=getMsg().replace(/{nome}/g,first(cname(a))).replace(/{procedimento}/g,a.procedure).replace(/{data}/g,fmtBR(a.date)).replace(/{hora}/g,a.time).replace(/{dia}/g,DIAS_L[parse(a.date).getDay()].toLowerCase());
+ const u=waLink(c&&c.phone,txt);if(!u)return alert('Esta cliente não tem telefone cadastrado.');window.open(u,'_blank')}
+function waBday(id){const c=client(id);const u=waLink(c.phone,`Feliz aniversário, ${first(c.name)}! 🎉💖 Toda a equipe do G'B Beleza & Bem-Estar deseja um dia lindo, cheio de carinho e autoestima! ✨`);if(u)window.open(u,'_blank')}
+function waClient(id){const c=client(id);const u=waLink(c.phone,`Olá, ${first(c.name)}! 💖`);if(!u)return alert('Sem telefone cadastrado.');window.open(u,'_blank')}
+
+/* ================= CLIENTES ================= */
+function renderClients(){
+ const bd=bdayList(7);
+ main.innerHTML=`<div class="card"><div class="spread"><h2 style="margin:0">Clientes <span class="muted" style="font-size:16px">(${S.clients.length})</span></h2><button class="btn" onclick="clientForm({})">+ Nova cliente</button></div>
+ <input id="cs" placeholder="🔎 Buscar por nome, telefone, e-mail ou documento" style="margin-top:12px" value="${esc(UI.cs)}"></div>
+ ${bd.length?`<div class="card"><h3>🎂 Aniversariantes da semana</h3>${bd.map(bdayRow).join('')}</div>`:''}
+ <div id="clist"></div>`;
+ $('#cs').oninput=e=>{UI.cs=e.target.value;drawClientList()};drawClientList();
+}
+function drawClientList(){
+ const q=UI.cs.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ const vis={},can={};for(const a of S.appts){if(realizado(a))vis[a.clientId]=(vis[a.clientId]||0)+1;if(!ativo(a))can[a.clientId]=(can[a.clientId]||0)+1}
+ const list=S.clients.filter(c=>!q||[c.name,c.email,c.doc].some(v=>(v||'').toLowerCase().includes(q))||(qd&&(c.phone||'').replace(/\D/g,'').includes(qd))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ $('#clist').innerHTML=list.length?list.map(c=>`<div class="card" style="padding:14px">
+  <b style="font-size:16px;display:block">${esc(c.name)}</b>
+  ${c.phone?`<div class="muted">📞 ${esc(c.phone)}</div>`:''}${c.email?`<div class="muted" style="overflow:hidden;text-overflow:ellipsis">✉️ ${esc(c.email)}</div>`:''}${c.doc?`<div class="muted">🪪 ${esc(c.doc)}</div>`:''}${c.birth?`<div class="muted">🎂 ${fmtBR(c.birth).slice(0,5)}</div>`:''}
+  <div class="tags"><span class="tag">💖 ${vis[c.id]||0} atendimento(s)</span>${can[c.id]?`<span class="tag bad">✖ ${can[c.id]} cancel./falta(s)</span>`:''}</div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="history('${c.id}')">📋 Histórico</button><button class="btn ghost sm" onclick="waClient('${c.id}')">💬 WhatsApp</button><button class="btn ghost sm" onclick="clientForm(client('${c.id}'))">✏️ Editar</button></div>
+ </div>`).join(''):`<div class="card empty" style="grid-column:1/-1">${S.clients.length?'Nenhuma cliente encontrada.':'Nenhuma cliente cadastrada ainda. Toque em "+ Nova cliente".'}</div>`;
+}
+function clientForm(c){
+ const m=openModal(`<h3>${c.id?'Editar':'Nova'} cliente</h3><form autocomplete="off">
+  <label>Nome completo *<input name="name" required value="${esc(c.name||'')}"></label>
+  <div class="grid2"><label>Telefone / WhatsApp <span class="opt">(opcional)</span><input name="phone" type="tel" inputmode="tel" value="${esc(c.phone||'')}"></label><label>E-mail <span class="opt">(opcional)</span><input name="email" type="email" value="${esc(c.email||'')}"></label></div>
+  <div class="grid2"><label>Documento <span class="opt">(opcional)</span><input name="doc" placeholder="CPF ou RG" value="${esc(c.doc||'')}"></label><label>Aniversário <span class="opt">(opcional)</span><input name="birth" type="date" value="${c.birth||''}"></label></div>
+  <label>Observações <span class="opt">(alergias, preferências...)</span><textarea name="notes" rows="2">${esc(c.notes||'')}</textarea></label>
+  <div class="mact">${c.id?`<button type="button" class="btn danger" id="delC">Excluir</button>`:''}<span style="flex:1"></span><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn">Salvar 💖</button></div></form>`);
+ const f=m.querySelector('form');
+ if(c.id)m.querySelector('#delC').onclick=()=>delClient(c.id);
+ f.onsubmit=async e=>{e.preventDefault();const name=f.name.value.trim().replace(/\s+/g,' ');
+  if(S.clients.some(x=>x.id!==c.id&&x.name.toLowerCase()===name.toLowerCase())&&!confirm('Já existe uma cliente com esse nome. Salvar mesmo assim?'))return;
+  await upsert('clients',{...c,id:c.id||uid(),name,phone:f.phone.value.trim(),email:f.email.value.trim(),doc:f.doc.value.trim(),birth:f.birth.value,notes:f.notes.value.trim(),created:c.created||Date.now(),updated:Date.now()});
+  closeModal();toast('Cliente salva ✓');render()};
+}
+async function delClient(id){const n=S.appts.filter(a=>a.clientId===id).length;
+ if(!confirm(n?`Esta cliente possui ${n} agendamento(s). O cadastro será excluído, mas os agendamentos continuarão na agenda com o nome dela. Confirmar?`:'Excluir esta cliente?'))return;
+ await remove('clients',id);closeModal();toast('Cliente excluída');render()}
+function history(id){const c=client(id);const list=S.appts.filter(a=>a.clientId===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ const tot=list.filter(realizado).reduce((s,a)=>s+(+a.price||0),0);
+ openModal(`<h3>${esc(c.name)}</h3>${c.notes?`<p class="muted">📝 ${esc(c.notes)}</p>`:''}
+ <div class="stats"><div class="stat"><b>${list.filter(realizado).length}</b><small>Atendimentos</small></div><div class="stat"><b>${money(tot)}</b><small>Total gasto</small></div><div class="stat"><b style="color:var(--bad)">${list.filter(a=>!ativo(a)).length}</b><small>Cancel./faltas</small></div></div>
+ <div style="margin-top:12px">${list.length?list.map(a=>`<div onclick="closeModal();editAppt('${a.id}')">${apptCard(a,true).replace(`<div class="at">${a.time}</div>`,`<div class="at" style="font-size:12px">${fmtBR(a.date)}<br>${a.time}</div>`)}</div>`).join(''):'<div class="empty">Sem agendamentos.</div>'}</div>
+ <div class="mact"><button class="btn" onclick="closeModal();newAppt(null,client('${id}').name)">+ Agendar</button><span style="flex:1"></span><button class="btn ghost" onclick="closeModal()">Fechar</button></div>`)}
+
+/* ================= RANKINGS ================= */
+function periodFilter(p){const t=new Date();let from='0000-00-00';
+ if(p==='mes')from=ymd(new Date(t.getFullYear(),t.getMonth(),1));else if(p==='ano')from=t.getFullYear()+'-01-01';else if(p==='12m')from=ymd(addDays(t,-365));
+ return a=>a.date>=from}
+function rankClients(list){const m={};for(const a of list){const s=m[a.clientId]||(m[a.clientId]={id:a.clientId,name:cname(a),count:0,total:0,procs:{},last:''});s.count++;s.total+=+a.price||0;s.procs[a.procedure]=(s.procs[a.procedure]||0)+1;if(a.date>s.last)s.last=a.date}
+ return Object.values(m).sort((a,b)=>b.count-a.count||b.total-a.total)}
+function rankProcs(list){const m={};for(const a of list){const k=a.procedure||'—';const s=m[k]||(m[k]={name:k,count:0,total:0});s.count++;s.total+=+a.price||0}return Object.values(m).sort((a,b)=>b.count-a.count)}
+function rankCancel(list){const m={};for(const a of list){const s=m[a.clientId]||(m[a.clientId]={id:a.clientId,name:cname(a),all:0,canc:0,falt:0});s.all++;if(a.status==='cancelado')s.canc++;if(a.status==='faltou')s.falt++}
+ return Object.values(m).filter(s=>s.canc+s.falt>0).map(s=>({...s,rate:Math.round((s.canc+s.falt)/s.all*100)})).sort((a,b)=>(b.canc+b.falt)-(a.canc+a.falt)||b.rate-a.rate)}
+const medal=i=>i<3?['🥇','🥈','🥉'][i]:(i+1)+'º';
+const procChips=p=>Object.entries(p).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag">${esc(k)} ×${v}</span>`).join('');
+
+function renderRank(){
+ const list=S.appts.filter(periodFilter(UI.rk)),done=list.filter(realizado);
+ const top=rankClients(done),procs=rankProcs(done),canc=rankCancel(list);window._top=top;
+ const maxP=procs[0]?procs[0].count:1;
+ main.innerHTML=`<div class="card"><div class="spread"><h2 style="margin:0">Rankings ✨</h2>
+  <select style="width:auto" onchange="UI.rk=this.value;render()">${[['tudo','Todo o período'],['ano','Este ano'],['12m','Últimos 12 meses'],['mes','Este mês']].map(([k,v])=>`<option value="${k}" ${UI.rk===k?'selected':''}>${v}</option>`).join('')}</select></div>
+  <p class="muted" style="margin-bottom:0">Contam como atendimentos os concluídos e os agendados com data já passada.</p></div>
+ <div class="card artcard"><h3>🎨 Arte para as redes sociais</h3><p class="muted">Gere uma imagem linda com o logo do salão e as 3 melhores clientes, pronta para postar.</p>
+  <div class="row"><button class="btn gold" onclick="artForm('mes')">🎨 Arte Top 3 do mês</button><button class="btn" onclick="artForm('ano')">👑 Arte Top 3 do ano</button></div></div>
+ <div class="cols">
+ <div class="card"><h3>💖 Clientes mais fiéis</h3>${top.length?top.slice(0,20).map((c,i)=>`<div class="rk"><div class="pos">${medal(i)}</div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><div class="muted">${c.count} atendimento(s) · ${money(c.total)} · última visita ${fmtBR(c.last)}</div><div class="tags">${procChips(c.procs)}</div></div></div>`).join(''):'<div class="empty">Ainda não há atendimentos realizados.</div>'}</div>
+ <div class="card"><h3>💅 Procedimentos mais realizados</h3>${procs.length?procs.map((p,i)=>`<div class="rk"><div class="pos">${medal(i)}</div><div style="flex:1;min-width:0"><b>${esc(p.name)}</b> <span class="muted">· ${p.count}x · ${money(p.total)}</span><div class="bar"><i style="width:${p.count/maxP*100}%"></i></div></div></div>`).join(''):'<div class="empty">Sem dados ainda.</div>'}</div>
+ </div>
+ <div class="cols">
+ <div class="card"><h3>🎁 Sorteio entre as melhores clientes</h3><div class="row"><span>Sortear entre as top</span><select id="sortN" style="width:auto"><option>3</option><option>5</option><option selected>10</option><option>20</option></select></div>
+  <label class="chk" style="margin:12px 0"><input type="checkbox" id="sortW"> Mais visitas = mais chances</label>
+  <button class="btn gold" onclick="sortear()">🎉 Sortear</button><div id="sortRes"></div></div>
+ <div class="card"><h3>⚠️ Clientes que mais cancelaram ou faltaram</h3>${canc.length?canc.slice(0,20).map((c,i)=>`<div class="rk"><div class="pos" style="color:var(--bad)">${i+1}º</div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b> ${c.rate>=30&&c.canc+c.falt>=2?'<span class="tag bad">Atenção</span>':''}<div class="muted">${c.canc} cancelamento(s) · ${c.falt} falta(s) · de ${c.all} agendamento(s) (${c.rate}%)</div></div></div>`).join(''):'<div class="empty">Nenhum cancelamento registrado. 🎉</div>'}</div>
+ </div>`;
+}
+function sortear(){const n=+$('#sortN').value,top=(window._top||[]).slice(0,n);if(!top.length)return alert('Ainda não há clientes no ranking.');
+ let pick;if($('#sortW').checked){let r=Math.random()*top.reduce((s,c)=>s+c.count,0);pick=top.find(c=>(r-=c.count)<0)||top[0]}else pick=top[Math.floor(Math.random()*top.length)];
+ $('#sortRes').innerHTML=`<div class="winner">🎉 A sorteada é <b>${esc(pick.name)}</b>!<br><small>${pick.count} atendimento(s)</small></div>`;confetti()}
+
+/* ================= ARTE TOP 3 (PNG / JPG) ================= */
+function artForm(kind){
+ const t=new Date();
+ openModal(`<h3>${kind==='mes'?'Arte Top 3 do mês':'Arte Top 3 do ano'}</h3>
+  <div class="grid2">${kind==='mes'?`<label>Mês<input type="month" id="artRef" value="${t.getFullYear()}-${pad(t.getMonth()+1)}"></label>`:`<label>Ano<input type="number" id="artRef" min="2020" max="2100" value="${t.getFullYear()}"></label>`}
+  <label>Mostrar nome<select id="artName"><option value="short">Ana S. (recomendado)</option><option value="first">Só o primeiro nome</option><option value="full">Nome completo</option></select></label></div>
+  <label class="chk" style="margin-bottom:14px"><input type="checkbox" id="artCount" checked> Mostrar quantidade de visitas</label>
+  <div id="artBox" class="empty" style="padding:30px">Gerando sua arte...</div>
+  <div class="mact"><button class="btn ghost" onclick="closeModal()">Fechar</button><span style="flex:1"></span><button class="btn ghost sm" onclick="saveArt('png')">⬇️ PNG</button><button class="btn ghost sm" onclick="saveArt('jpg')">⬇️ JPG</button><button class="btn gold sm" onclick="shareArt()">📲 Compartilhar</button></div>`);
+ ['artRef','artName','artCount'].forEach(id=>$('#'+id).addEventListener('change',()=>buildArt(kind)));
+ buildArt(kind);
+}
+let ART=null;
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function rrect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function sparkle(x,cx,cy,s,col){x.save();x.fillStyle=col;x.beginPath();x.moveTo(cx,cy-s);x.quadraticCurveTo(cx,cy,cx+s,cy);x.quadraticCurveTo(cx,cy,cx,cy+s);x.quadraticCurveTo(cx,cy,cx-s,cy);x.quadraticCurveTo(cx,cy,cx,cy-s);x.fill();x.restore()}
+function heart(x,cx,cy,s,col){x.save();x.fillStyle=col;x.beginPath();x.moveTo(cx,cy+s*.35);x.bezierCurveTo(cx-s,cy-s*.3,cx-s*.45,cy-s,cx,cy-s*.45);x.bezierCurveTo(cx+s*.45,cy-s,cx+s,cy-s*.3,cx,cy+s*.35);x.fill();x.restore()}
+function fit(x,txt,max,size,weight,fam){let s=size;do{x.font=`${weight} ${s}px ${fam}`;s-=2}while(x.measureText(txt).width>max&&s>14);return txt}
+function ribbon(x,pts,w,col){x.beginPath();x.moveTo(pts[0],pts[1]);x.bezierCurveTo(pts[2],pts[3],pts[4],pts[5],pts[6],pts[7]);x.lineWidth=w;x.strokeStyle=col;x.lineCap='round';x.stroke()}
+
+async function drawArt(kind,ref,opts,useLogo){
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const SERIF='"Cormorant Garamond", Georgia, serif',SANS='Montserrat, Arial, sans-serif';
+ try{await document.fonts.load(`700 80px "Cormorant Garamond"`);await document.fonts.load('600 30px Montserrat')}catch(e){}
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fff0f1');g.addColorStop(.5,'#fbd9dc');g.addColorStop(1,'#f5c3c8');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(214,120,140,.14)';for(let yy=20;yy<H;yy+=36)for(let xx=(yy/36%2)*18+10;xx<W;xx+=36){x.beginPath();x.arc(xx,yy,2,0,7);x.fill()}
+ ribbon(x,[-60,470,40,250,250,40,470,-60],46,'#7a1022');ribbon(x,[-60,520,60,270,270,60,520,-60],7,'#e0b06a');ribbon(x,[-60,420,30,220,220,30,420,-60],4,'#e0b06a');
+ ribbon(x,[W+60,H-470,W-40,H-250,W-250,H-40,W-470,H+60],46,'#7a1022');ribbon(x,[W+60,H-520,W-60,H-270,W-270,H-60,W-520,H+60],7,'#e0b06a');ribbon(x,[W+60,H-420,W-30,H-220,W-220,H-30,W-420,H+60],4,'#e0b06a');
+ const deco=[[90,620],[985,560],[70,880],[1010,820],[160,1240],[930,150],[820,90],[250,90],[1000,1020],[60,1080]];
+ deco.forEach(([a,b],i)=>i%2?heart(x,a,b,22+i%3*6,'rgba(160,40,60,.45)'):sparkle(x,a,b,18+i%3*8,'#d9a35b'));
+ for(let i=0;i<26;i++)sparkle(x,Math.random()*W,Math.random()*H,4+Math.random()*7,'rgba(224,176,106,.7)');
+ let top=110;
+ const logo=useLogo?await loadImg('logo.png'):null;
+ if(logo){const lw=470,lh=Math.min(330,lw*logo.height/logo.width);const lx=(W-lw)/2;x.save();x.shadowColor='rgba(122,16,34,.25)';x.shadowBlur=30;rrect(x,lx,40,lw,lh,28);x.fillStyle='#fff';x.fill();x.restore();x.save();rrect(x,lx,40,lw,lh,28);x.clip();const sc=Math.max(lw/logo.width,lh/logo.height),dw=logo.width*sc,dh=logo.height*sc;x.drawImage(logo,lx+(lw-dw)/2,40+(lh-dh)/2,dw,dh);x.restore();x.lineWidth=5;x.strokeStyle='#e0b06a';rrect(x,lx,40,lw,lh,28);x.stroke();top=40+lh}
+ else{x.textAlign='center';x.fillStyle='#b8782f';x.font=`700 150px ${SERIF}`;x.fillText("G'B",W/2,190);x.fillStyle='#7a1022';x.font=`700 52px ${SERIF}`;x.fillText('Beleza & Bem-Estar',W/2,255);top=270}
+ x.textAlign='center';x.fillStyle='#7a1022';x.font=`700 84px ${SERIF}`;x.fillText('Top 3 Clientes',W/2,top+95);
+ const sub=kind==='mes'?`✦ ${MESES[+ref.slice(5)-1]} de ${ref.slice(0,4)} ✦`:`✦ do ano de ${ref} ✦`;
+ x.fillStyle='#b8782f';x.font=`600 38px ${SANS}`;x.fillText(sub,W/2,top+150);
+ const base=1150,bars=[{i:1,cx:260,h:240,r:84},{i:0,cx:540,h:330,r:104},{i:2,cx:820,h:185,r:84}];
+ const cols=['#7a1022','#9b2335','#a83a4c'];
+ x.fillStyle='#e0b06a';rrect(x,100,base,880,22,11);x.fill();
+ for(const b of bars){const p=opts.list[b.i],bt=base-b.h;
+  let bg=x.createLinearGradient(0,bt,0,base);bg.addColorStop(0,cols[b.i]);bg.addColorStop(1,'#5a0b19');x.fillStyle=bg;rrect(x,b.cx-125,bt,250,b.h+10,26);x.fill();
+  x.strokeStyle='rgba(224,176,106,.9)';x.lineWidth=4;rrect(x,b.cx-125,bt,250,b.h+10,26);x.stroke();
+  const cy=bt-b.r-26;
+  x.save();x.shadowColor='rgba(122,16,34,.3)';x.shadowBlur=24;x.beginPath();x.arc(b.cx,cy,b.r,0,7);let cg=x.createRadialGradient(b.cx-20,cy-20,10,b.cx,cy,b.r);cg.addColorStop(0,'#ffffff');cg.addColorStop(1,'#fbdde1');x.fillStyle=cg;x.fill();x.restore();
+  x.lineWidth=9;x.strokeStyle='#d9a35b';x.beginPath();x.arc(b.cx,cy,b.r,0,7);x.stroke();
+  const ini=p?p.name.trim().split(/\s+/).map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase():'?';
+  x.fillStyle='#7a1022';x.font=`700 ${b.r*.85}px ${SERIF}`;x.textBaseline='middle';x.fillText(ini,b.cx,cy+4);
+  x.beginPath();x.arc(b.cx+b.r*.72,cy+b.r*.72,30,0,7);x.fillStyle='#b8782f';x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
+  x.fillStyle='#fff';x.font=`700 30px ${SANS}`;x.fillText((b.i+1)+'º',b.cx+b.r*.72,cy+b.r*.72+2);
+  if(b.i===0){x.font=`86px ${SANS}`;x.fillText('👑',b.cx,cy-b.r-38)}
+  x.textBaseline='alphabetic';x.fillStyle='#fff';
+  const nm=p?(opts.name==='full'?p.name:opts.name==='first'?first(p.name):shortName(p.name)):'—';
+  fit(x,nm,220,b.i===0?44:38,700,SERIF);x.fillText(nm,b.cx,bt+62);
+  if(p&&opts.count){x.fillStyle='#f6d9a8';x.font=`600 24px ${SANS}`;x.fillText(`${p.count} visita${p.count>1?'s':''} 💖`,b.cx,bt+102)}
+ }
+ x.fillStyle='#7a1022';x.font=`italic 600 46px ${SERIF}`;x.fillText('Obrigada pelo carinho e pela confiança!',W/2,1240);
+ x.fillStyle='#b8782f';x.font=`600 26px ${SANS}`;if('letterSpacing' in x)x.letterSpacing='6px';x.fillText('BELEZA • CUIDADO • AUTOESTIMA',W/2,1295);
+ return cv;
+}
+async function buildArt(kind){
+ const ref=$('#artRef').value;if(!ref)return;
+ const list=rankClients(S.appts.filter(a=>a.date.startsWith(String(ref))&&realizado(a))).slice(0,3);
+ const box=$('#artBox');
+ if(!list.length){ART=null;box.className='empty';box.style.padding='30px';box.textContent='Ainda não há atendimentos realizados nesse período.';return}
+ const opts={list,name:$('#artName').value,count:$('#artCount').checked};
+ let cv=await drawArt(kind,ref,opts,true);
+ try{cv.toDataURL()}catch(e){cv=await drawArt(kind,ref,opts,false)}
+ ART={cv,name:`top3-${kind==='mes'?'mes-'+ref:'ano-'+ref}`};
+ box.className='';box.style.padding='0';box.innerHTML=`<img id="artImg" src="${cv.toDataURL('image/jpeg',.85)}" alt="Arte Top 3">`;
+ confetti();
+}
+function artBlob(type){return new Promise(r=>ART.cv.toBlob(r,type==='png'?'image/png':'image/jpeg',.93))}
+async function saveArt(type){if(!ART)return alert('Gere a arte primeiro.');download(`${ART.name}.${type}`,await artBlob(type));toast('Imagem salva ✓')}
+async function shareArt(){if(!ART)return alert('Gere a arte primeiro.');
+ const file=new File([await artBlob('jpg')],ART.name+'.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Top 3 G'B Beleza & Bem-Estar"})}catch(e){}}
+ else{download(file.name,file);toast('Imagem baixada — agora é só postar ✨')}}
+
+/* ================= RELATÓRIOS ================= */
+function setRep(k){const t=new Date(),y=t.getFullYear(),m=t.getMonth();
+ if(k==='mes'){UI.rf=ymd(new Date(y,m,1));UI.rt=ymd(new Date(y,m+1,0))}
+ if(k==='ant'){UI.rf=ymd(new Date(y,m-1,1));UI.rt=ymd(new Date(y,m,0))}
+ if(k==='ano'){UI.rf=y+'-01-01';UI.rt=y+'-12-31'}
+ if(k==='tudo'){const ds=S.appts.map(a=>a.date).sort();UI.rf=ds[0]||today();UI.rt=ds[ds.length-1]||today()}
+ render()}
+const repList=()=>S.appts.filter(a=>a.date>=UI.rf&&a.date<=UI.rt).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+function renderRep(){
+ const list=repList(),done=list.filter(realizado),at=list.filter(ativo);
+ const canc=list.filter(a=>!ativo(a)),pend=at.filter(a=>a.pay!=='pago');
+ const rec=at.filter(a=>a.pay==='pago').reduce((s,a)=>s+(+a.price||0),0),aRec=pend.reduce((s,a)=>s+(+a.price||0),0);
+ const procs=rankProcs(done),top=rankClients(done).slice(0,10);
+ main.innerHTML=`<div class="cols noprint">
+ <div class="card"><h2>Relatórios 📊</h2>
+  <div class="grid2"><label>De<input type="date" value="${UI.rf}" onchange="UI.rf=this.value;render()"></label><label>Até<input type="date" value="${UI.rt}" onchange="UI.rt=this.value;render()"></label></div>
+  <div class="row"><button class="btn ghost sm" onclick="setRep('mes')">Este mês</button><button class="btn ghost sm" onclick="setRep('ant')">Mês passado</button><button class="btn ghost sm" onclick="setRep('ano')">Este ano</button><button class="btn ghost sm" onclick="setRep('tudo')">Tudo</button></div></div>
+ <div class="card"><h3>⬇️ Exportar (Excel / CSV)</h3><div class="row">
+  <button class="btn sm" onclick="exp('agend')">Agendamentos</button><button class="btn sm" onclick="exp('canc')">Cancelamentos e faltas</button><button class="btn sm" onclick="exp('pend')">Pendentes</button><button class="btn sm" onclick="exp('rkc')">Ranking de clientes</button><button class="btn sm" onclick="exp('rkp')">Ranking de procedimentos</button><button class="btn sm" onclick="exp('cli')">Cadastro de clientes</button>
+  <button class="btn gold sm" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button></div></div>
+ </div>
+ <div class="ponly"><h2>G'B Beleza &amp; Bem-Estar — Relatório</h2><p>Período: ${fmtBR(UI.rf)} a ${fmtBR(UI.rt)}</p></div>
+ <div class="card"><h3>Resumo do período</h3><div class="stats">
+  <div class="stat"><b>${list.length}</b><small>Agendamentos</small></div><div class="stat"><b>${done.length}</b><small>Atendimentos realizados</small></div>
+  <div class="stat"><b style="color:var(--bad)">${list.filter(a=>a.status==='cancelado').length}</b><small>Cancelamentos</small></div><div class="stat"><b style="color:var(--bad)">${list.filter(a=>a.status==='faltou').length}</b><small>Faltas</small></div>
+  <div class="stat"><b style="color:var(--ok)">${money(rec)}</b><small>Recebido</small></div><div class="stat"><b style="color:var(--warn)">${money(aRec)}</b><small>A receber</small></div>
+  <div class="stat"><b>${money(done.length?done.reduce((s,a)=>s+(+a.price||0),0)/done.length:0)}</b><small>Ticket médio</small></div></div></div>
+ <div class="cols">
+ <div class="card"><h3>⏳ Pagamentos pendentes (${pend.length})</h3>${pend.length?`<div class="tw"><table><tr><th>Data</th><th>Cliente</th><th>Procedimento</th><th>Valor</th><th class="noprint"></th></tr>${pend.map(a=>`<tr><td>${fmtBR(a.date)} ${a.time}</td><td>${esc(cname(a))}</td><td>${esc(a.procedure)}</td><td>${money(a.price)}</td><td class="noprint"><button class="btn ghost sm" onclick="togglePay('${a.id}')">Pago ✓</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Nenhuma pendência. 🎉</div>'}</div>
+ <div class="card"><h3>✖ Cancelamentos e faltas (${canc.length})</h3>${canc.length?`<div class="tw"><table><tr><th>Data</th><th>Cliente</th><th>Procedimento</th><th>Situação</th></tr>${canc.map(a=>`<tr><td>${fmtBR(a.date)} ${a.time}</td><td>${esc(cname(a))}</td><td>${esc(a.procedure)}</td><td>${STATUS[a.status]}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nenhum cancelamento no período.</div>'}</div>
+ </div>
+ <div class="cols">
+ <div class="card"><h3>💖 Top 10 clientes do período</h3>${top.length?`<div class="tw"><table><tr><th>#</th><th>Cliente</th><th>Atend.</th><th>Total</th><th>Procedimentos</th></tr>${top.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${c.count}</td><td>${money(c.total)}</td><td>${Object.entries(c.procs).map(([k,v])=>esc(k)+' ×'+v).join(', ')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sem atendimentos no período.</div>'}</div>
+ <div class="card"><h3>💅 Procedimentos do período</h3>${procs.length?`<div class="tw"><table><tr><th>Procedimento</th><th>Qtd.</th><th>Faturamento</th></tr>${procs.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.count}</td><td>${money(p.total)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sem dados.</div>'}</div>
+ </div>`;
+}
+function exp(k){const list=repList(),per=`${UI.rf}_a_${UI.rt}`,done=list.filter(realizado);
+ const row=a=>{const c=client(a.clientId)||{};return[fmtBR(a.date),a.time,cname(a),c.phone||'',a.procedure,num(a.price),STATUS[a.status],a.pay==='pago'?'Pago':'Pendente',a.method||'',a.fileId?'Sim':'Não',a.notes||'']};
+ const H=['Data','Hora','Cliente','Telefone','Procedimento','Valor (R$)','Situação','Pagamento','Forma','Comprovante','Observações'];
+ if(k==='agend')csv(`agendamentos_${per}.csv`,H,list.map(row));
+ if(k==='canc')csv(`cancelamentos_${per}.csv`,H,list.filter(a=>!ativo(a)).map(row));
+ if(k==='pend')csv(`pendentes_${per}.csv`,H,list.filter(a=>ativo(a)&&a.pay!=='pago').map(row));
+ if(k==='rkc')csv(`ranking_clientes_${per}.csv`,['Posição','Cliente','Atendimentos','Total gasto (R$)','Última visita','Procedimentos'],rankClients(done).map((c,i)=>[i+1,c.name,c.count,num(c.total),fmtBR(c.last),Object.entries(c.procs).map(([p,v])=>p+' x'+v).join(', ')]));
+ if(k==='rkp')csv(`ranking_procedimentos_${per}.csv`,['Posição','Procedimento','Quantidade','Faturamento (R$)'],rankProcs(done).map((p,i)=>[i+1,p.name,p.count,num(p.total)]));
+ if(k==='cli')csv(`clientes_${today()}.csv`,['Nome','Telefone','E-mail','Documento','Aniversário','Atendimentos','Cancel./faltas','Observações'],[...S.clients].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(c=>[c.name,c.phone,c.email,c.doc,fmtBR(c.birth),S.appts.filter(a=>a.clientId===c.id&&realizado(a)).length,S.appts.filter(a=>a.clientId===c.id&&!ativo(a)).length,c.notes]));
+ toast('Relatório gerado ✓')}
+
+/* ================= MAIS ================= */
+function renderMore(){
+ const lb=+localStorage.getItem('gb_lastBackup')||0;
+ main.innerHTML=`<div class="cols">
+ <div class="card"><h3>🌷 Como devo te chamar?</h3><div class="row"><input id="nomeU" style="flex:1;min-width:160px" placeholder="linda" value="${esc(localStorage.getItem('gb_nome')||'')}"><button class="btn sm" onclick="localStorage.setItem('gb_nome',$('#nomeU').value.trim());toast('Salvo ✓')">Salvar</button></div><p class="muted" style="margin-bottom:0">Usado na saudação da agenda.</p></div>
+ <div class="card"><h3>🎂 Aniversariantes</h3><p class="muted">O aviso aparece automaticamente sempre que o app é aberto.</p><button class="btn ghost" onclick="showBdays()">Ver aniversariantes da semana</button></div>
+ </div>
+ <div class="card"><h3>💾 Backup e sincronização</h3>
+  <p class="muted">Os dados ficam salvos automaticamente neste aparelho. Para levar os dados do celular para o PC (ou o contrário): baixe o backup em um aparelho, envie o arquivo para você (WhatsApp, e-mail ou Drive) e use "Restaurar / atualizar" no outro.</p>
+  <p><b>Último backup:</b> ${lb?new Date(lb).toLocaleString('pt-BR'):'nunca'}</p>
+  <div class="row"><button class="btn gold" onclick="exportBackup()">⬇️ Baixar backup</button><label class="btn ghost" style="margin:0;color:var(--wine);font-size:14px">⬆️ Restaurar / atualizar<input type="file" accept=".json,application/json" hidden onchange="readBackup(this.files[0]);this.value=''"></label></div>
+  <p class="muted" id="persist" style="margin-bottom:0"></p></div>
+ <div class="cols">
+ <div class="card"><h3>💅 Procedimentos e preços</h3><p class="muted">Ao escolher o procedimento no agendamento, o valor e a duração são preenchidos sozinhos.</p>
+  ${[...S.procs].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(p=>`<div class="rk pick" onclick="procForm(S.procs.find(x=>x.id==='${p.id}'))"><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${p.price?money(p.price):'Sem preço definido'} · ${p.dur||60} min</div></div><span>✏️</span></div>`).join('')}
+  <button class="btn" style="margin-top:12px" onclick="procForm({})">+ Novo procedimento</button></div>
+ <div class="card"><h3>💬 Mensagem de lembrete</h3><textarea id="msgT" rows="5">${esc(getMsg())}</textarea><p class="muted">Use {nome}, {dia}, {data}, {hora} e {procedimento}.</p><div class="row"><button class="btn sm" onclick="localStorage.setItem('gb_msg',$('#msgT').value);toast('Mensagem salva ✓')">Salvar mensagem</button><button class="btn ghost sm" onclick="localStorage.removeItem('gb_msg');render()">Restaurar padrão</button></div>
+  <h3 style="margin-top:20px">📱 Instalar como app</h3><p class="muted" style="margin-bottom:0"><b>iPhone (Safari):</b> Compartilhar ⬆️ → "Adicionar à Tela de Início".<br><b>Android (Chrome):</b> ⋮ → "Instalar app".<br><b>PC (Chrome/Edge):</b> ícone de instalar na barra de endereço.</p></div>
+ </div>
+ <p class="muted" style="text-align:center">${S.clients.length} clientes · ${S.appts.length} agendamentos · ${S.procs.length} procedimentos 💖</p>`;
+ if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{const e=$('#persist');if(e)e.textContent=p?'🔒 Armazenamento protegido pelo navegador.':'ℹ️ Instale o app na tela inicial para maior proteção dos dados.'});
+}
+function procForm(p){
+ const m=openModal(`<h3>${p.id?'Editar':'Novo'} procedimento</h3><form><label>Nome *<input name="name" required value="${esc(p.name||'')}"></label>
+ <div class="grid2"><label>Preço (R$)<input name="price" type="number" step="0.01" min="0" inputmode="decimal" value="${p.price||''}"></label><label>Duração (min)<input name="dur" type="number" min="5" step="5" value="${p.dur||60}"></label></div>
+ <div class="mact">${p.id?'<button type="button" class="btn danger" id="delP">Excluir</button>':''}<span style="flex:1"></span><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn">Salvar</button></div></form>`);
+ const f=m.querySelector('form');
+ if(p.id)m.querySelector('#delP').onclick=async()=>{if(confirm('Excluir este procedimento da lista? (Os agendamentos antigos não são afetados.)')){await remove('procs',p.id);closeModal();render()}};
+ f.onsubmit=async e=>{e.preventDefault();const name=f.name.value.trim();await upsert('procs',{...p,id:p.id||'p-'+slug(name),name,price:parseFloat(f.price.value)||0,dur:+f.dur.value||60,updated:Date.now()});closeModal();toast('Procedimento salvo ✓');render()};
+}
+
+/* ================= BACKUP ================= */
+async function exportBackup(){
+ toast('Gerando backup...');
+ const files=await DB.all('files'),fl=[];
+ for(const f of files)fl.push({id:f.id,name:f.name,type:f.type,data:bufToB64(f.buf)});
+ const ts=new Date(),nm=`backup-GB-${today()}_${pad(ts.getHours())}h${pad(ts.getMinutes())}.json`;
+ download(nm,JSON.stringify({app:'GB-Agenda',version:2,date:ts.toISOString(),clients:S.clients,appts:S.appts,procs:S.procs,tomb:getTomb(),files:fl}),'application/json');
+ localStorage.setItem('gb_lastBackup',Date.now());toast('Backup baixado ✓');render();
+}
+async function readBackup(file){
+ if(!file)return;
+ let d;try{d=JSON.parse(await file.text());if(!Array.isArray(d.clients)||!Array.isArray(d.appts))throw 0}catch(e){return alert('Este arquivo não é um backup válido do app.')}
+ window._bk=d;
+ openModal(`<h3>Restaurar backup</h3><p>Backup de <b>${new Date(d.date).toLocaleString('pt-BR')}</b><br>${d.clients.length} clientes · ${d.appts.length} agendamentos</p>
+  <div class="card pick" onclick="applyBackup('merge')"><b>🔄 Atualizar (juntar)</b><div class="muted">Recomendado. Junta o backup com os dados deste aparelho e mantém sempre a versão mais recente de cada registro.</div></div>
+  <div class="card pick" style="border-color:#f2c4c0" onclick="applyBackup('replace')"><b>♻️ Substituir tudo</b><div class="muted">Apaga os dados deste aparelho e deixa exatamente igual ao backup.</div></div>
+  <div class="mact"><span style="flex:1"></span><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`);
+}
+async function applyBackup(mode){
+ const d=window._bk;if(!d)return;
+ if(mode==='replace'&&!confirm('Tem certeza? Os dados atuais deste aparelho serão SUBSTITUÍDOS pelo backup.'))return;
+ closeModal();toast('Restaurando...');
+ try{
+  if(mode==='replace'){
+   for(const s of['clients','appts','procs','files'])await DB.clear(s);
+   for(const s of['clients','appts','procs'])for(const o of d[s]||[])await DB.put(s,o);
+   for(const f of d.files||[])await DB.put('files',{id:f.id,name:f.name,type:f.type,buf:b64ToBuf(f.data)});
+   S.clients=d.clients;S.appts=d.appts;S.procs=d.procs||[];setTomb(d.tomb||{});
+   toast('Backup restaurado ✓');
+  }else{
+   const tomb=getTomb();for(const[id,at]of Object.entries(d.tomb||{}))if(!tomb[id]||at>tomb[id])tomb[id]=at;setTomb(tomb);
+   let n=0;
+   for(const s of['clients','appts','procs'])for(const o of d[s]||[]){
+    if(tomb[o.id]&&tomb[o.id]>=stamp(o))continue;
+    const cur=S[s].find(x=>x.id===o.id);
+    if(!cur||stamp(o)>stamp(cur)){await upsert(s,o);n++}}
+   for(const s of['clients','appts','procs'])for(const o of [...S[s]])if(tomb[o.id]&&tomb[o.id]>=stamp(o)){await DB.del(s,o.id);S[s]=S[s].filter(x=>x.id!==o.id)}
+   for(const f of d.files||[])if(!(await DB.get('files',f.id)))await DB.put('files',{id:f.id,name:f.name,type:f.type,buf:b64ToBuf(f.data)});
+   toast(`Atualizado ✓ (${n} registro${n===1?'':'s'} novo${n===1?'':'s'} ou alterado${n===1?'':'s'})`);
+  }
+  localStorage.setItem('gb_seeded','1');window._bk=null;confetti();render();
+ }catch(e){alert('Não foi possível restaurar: '+e.message)}
+}
+
+/* ================= INICIALIZAÇÃO ================= */
+(async()=>{
+ const sp=$('#splash'),t1=Date.now();
+ try{await DB.open()}catch(e){sp.remove();main.innerHTML='<div class="card empty">Não foi possível abrir o banco de dados. Verifique se o navegador não está em modo anônimo/privado.</div>';return}
+ [S.clients,S.appts,S.procs]=await Promise.all(['clients','appts','procs'].map(s=>DB.all(s)));
+ if(!S.procs.length&&!localStorage.getItem('gb_seeded')){for(const[name,dur]of DEFAULT_PROCS)await upsert('procs',{id:'p-'+slug(name),name,price:0,dur,updated:0});localStorage.setItem('gb_seeded','1')}
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ render();
+ setTimeout(()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),700);setTimeout(()=>showBdays(true),500)},Math.max(0,1300-(Date.now()-t1)));
+})();
+</script>
+</body>
+</html>
