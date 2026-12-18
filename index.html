@@ -753,5 +753,18 @@ async function applyBackup(mode){
  setTimeout(()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),700);setTimeout(()=>showBdays(true),500)},Math.max(0,1300-(Date.now()-t1)));
 })();
 </script>
+<style>
+#btnInstalar{display:none;position:fixed;left:18px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:26;background:linear-gradient(135deg,#b8782f,#e0b06a);color:#fff;border:3px solid #fff;border-radius:30px;padding:12px 18px;font:600 14px 'Montserrat',sans-serif;box-shadow:0 8px 20px rgba(122,16,34,.3);cursor:pointer}
+@media(min-width:900px){#btnInstalar{left:auto;right:24px;bottom:24px}}
+</style>
+<button id="btnInstalar" onclick="instalarApp()">📲 Instalar app</button>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+let gbInstall=null;
+const btnI=document.getElementById('btnInstalar');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();gbInstall=e;btnI.style.display='block'});
+window.addEventListener('appinstalled',()=>{gbInstall=null;btnI.style.display='none'});
+function instalarApp(){if(!gbInstall)return;gbInstall.prompt();gbInstall.userChoice.finally(()=>{gbInstall=null;btnI.style.display='none'})}
+</script>
 </body>
 </html>
